@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  <style>
+    .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2;rx:18}
+    .card{fill:#1e293b;rx:14}.alt{fill:#e0f2fe;stroke:#0284c7;stroke-width:2;rx:14}
+    .green{fill:#dcfce7;stroke:#16a34a;stroke-width:2;rx:14}
+    .txt{font: bold 24px Arial,sans-serif;fill:#0f172a}.sub{font:18px Arial,sans-serif;fill:#475569}
+    .white{font:bold 23px Arial,sans-serif;fill:#fff}.smallwhite{font:17px Arial,sans-serif;fill:#e2e8f0}
+    .line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .dashed{stroke:#0284c7;stroke-width:2.5;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect class="bg" width="1600" height="1000"/>
+<text x="60" y="58" class="txt" font-size="32">Graduation Project — S3 + Airflow + Vertica + Metabase</text>
+<text x="60" y="91" class="sub">Основной batch pipeline с расширяемым Source Adapter и единым DWH-контрактом</text>
+
+<!-- Source panel -->
+<rect class="panel" x="55" y="130" width="310" height="480"/>
+<text x="80" y="170" class="txt">SOURCE LAYER</text>
+<rect class="alt" x="90" y="205" width="240" height="95"/>
+<text x="210" y="245" text-anchor="middle" class="txt">Yandex Object Storage</text>
+<text x="210" y="276" text-anchor="middle" class="sub">S3 bucket · CSV batches</text>
+<rect class="alt" x="90" y="330" width="240" height="70"/>
+<text x="210" y="372" text-anchor="middle" class="txt">transactions_batch_*.csv</text>
+<rect class="alt" x="90" y="420" width="240" height="70"/>
+<text x="210" y="462" text-anchor="middle" class="txt">currencies_history.csv</text>
+<text x="80" y="550" class="sub">Initial load + incremental</text>
+<text x="80" y="578" class="sub">file discovery / load tracking</text>
+
+<!-- Orchestration -->
+<rect class="panel" x="405" y="130" width="370" height="480"/>
+<text x="430" y="170" class="txt">ORCHESTRATION & ETL</text>
+<rect class="card" x="450" y="205" width="280" height="75"/>
+<text x="590" y="250" text-anchor="middle" class="white">Airflow DAG: ingest</text>
+<rect class="card" x="450" y="315" width="280" height="85"/>
+<text x="590" y="350" text-anchor="middle" class="white">Python S3 Adapter</text>
+<text x="590" y="378" text-anchor="middle" class="smallwhite">boto3 · CSV reader</text>
+<rect class="card" x="450" y="435" width="280" height="90"/>
+<text x="590" y="470" text-anchor="middle" class="white">Validate / Normalize</text>
+<text x="590" y="498" text-anchor="middle" class="smallwhite">Schema · quality · audit</text>
+<text x="430" y="565" class="sub">Future adapters: PostgreSQL / Kafka</text>
+<text x="430" y="590" class="sub">same normalized contract → staging</text>
+
+<!-- DWH -->
+<rect class="panel" x="820" y="130" width="400" height="610"/>
+<text x="845" y="170" class="txt">VERTICA DWH</text>
+<rect class="green" x="870" y="205" width="300" height="95"/>
+<text x="1020" y="245" text-anchor="middle" class="txt">STAGING / RAW</text>
+<text x="1020" y="276" text-anchor="middle" class="sub">landing tables + batch metadata</text>
+<rect class="card" x="870" y="345" width="300" height="95"/>
+<text x="1020" y="385" text-anchor="middle" class="white">CORE DWH</text>
+<text x="1020" y="415" text-anchor="middle" class="smallwhite">facts · dimensions · history</text>
+<rect class="card" x="870" y="485" width="300" height="95"/>
+<text x="1020" y="525" text-anchor="middle" class="white">Analytics Mart</text>
+<text x="1020" y="555" text-anchor="middle" class="smallwhite">daily turnover / business KPIs</text>
+<text x="845" y="635" class="sub">Idempotent loads · dedup · late data</text>
+<text x="845" y="665" class="sub">Incremental mart refresh by affected dates</text>
+<text x="845" y="695" class="sub">Separate DAG: build / refresh mart</text>
+
+<!-- BI -->
+<rect class="panel" x="1265" y="130" width="280" height="300"/>
+<text x="1290" y="170" class="txt">BI LAYER</text>
+<rect class="green" x="1300" y="220" width="210" height="100"/>
+<text x="1405" y="262" text-anchor="middle" class="txt">Metabase</text>
+<text x="1405" y="292" text-anchor="middle" class="sub">Dashboards</text>
+<text x="1290" y="365" class="sub">Read-only analytics</text>
+<text x="1290" y="392" class="sub">connection to Vertica</text>
+
+<!-- metadata -->
+<rect class="panel" x="405" y="670" width="370" height="190"/>
+<text x="430" y="710" class="txt">CONTROL & CONFIG</text>
+<text x="430" y="750" class="sub">.env / Airflow Connections</text>
+<text x="430" y="780" class="sub">source selection · credentials</text>
+<text x="430" y="810" class="sub">etl_batch_log · processed files</text>
+<text x="430" y="840" class="sub">retry / audit / load metrics</text>
+
+<!-- arrows -->
+<path class="line" d="M365 365 H435"/>
+<path class="line" d="M590 280 V315"/>
+<path class="line" d="M590 400 V435"/>
+<path class="line" d="M730 480 H800 V252 H870"/>
+<path class="line" d="M1020 300 V345"/>
+<path class="line" d="M1020 440 V485"/>
+<path class="line" d="M1170 532 H1240 V270 H1300"/>
+<path class="dashed" d="M590 670 V625 H800 V252"/>
+<text x="60" y="930" class="sub">Alternative source adapters (PostgreSQL / Kafka) are future extensions; they write to the same staging contract.</text>
+<text x="60" y="963" class="sub">Batch schedule is configurable. Streaming source, if added, may micro-batch into staging; Mart refresh remains separate.</text>
+</svg>

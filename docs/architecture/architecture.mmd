@@ -1,0 +1,38 @@
+flowchart LR
+    subgraph SRC["Source Layer"]
+      S3["Yandex Object Storage / S3<br/>transactions_batch_*.csv<br/>currencies_history.csv"]
+    PG["PostgreSQL adapter<br/>(future alternative)"]
+    K["Kafka adapter<br/>(future alternative)"]
+    S3 -. alternatives .-> PG
+    S3 -. alternatives .-> K
+    end
+
+    subgraph ETL["Orchestration & ETL"]
+      A["Airflow ingest DAG"]
+      B["Python S3 Adapter<br/>boto3 + CSV reader"]
+      C["Validate / Normalize<br/>schema, quality, audit"]
+      A --> B --> C
+    end
+
+    subgraph DWH["Vertica DWH"]
+      STG["STAGING / RAW<br/>landing tables + batch metadata"]
+      CORE["CORE DWH<br/>facts, dimensions, history"]
+      MART["Analytics Mart<br/>turnover & business KPIs"]
+      STG --> CORE --> MART
+    end
+
+    BI["Metabase<br/>Dashboard"]
+    CTRL["Config & control<br/>.env / Airflow Connections<br/>etl_batch_log / file tracking"]
+
+    S3 --> A
+    C --> STG
+    MART --> BI
+    CTRL -. controls .-> A
+    CTRL -. audit .-> STG
+
+    classDef source fill:#e0f2fe,stroke:#0284c7,color:#0f172a;
+    classDef core fill:#1e293b,stroke:#1e293b,color:#fff;
+    classDef mart fill:#dcfce7,stroke:#16a34a,color:#0f172a;
+    class S3,PG,K source;
+    class A,B,C,CORE core;
+    class STG,MART,BI mart;
