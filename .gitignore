@@ -1,4 +1,11 @@
-﻿.env
+﻿#Test files
+test_vertica_connection.py
+test_s3_connection.py
+inspect_S3_files.py
+/data
+
+
+.env
 .env.*
 !.env.example
 
