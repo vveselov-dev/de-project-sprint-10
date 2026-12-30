@@ -2,6 +2,7 @@
 test_vertica_connection.py
 test_s3_connection.py
 inspect_S3_files.py
+reset_staging.sql
 /data
 
 
